@@ -30,7 +30,6 @@ jobs:
           persist-credentials: false
       - uses: jdx/mise-action@v5
         with:
-          version: "2026.12.3"
           install: false
           cache: false
       - name: Setup

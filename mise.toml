@@ -1,8 +1,8 @@
 # 개발 도구 버전과 작업의 정본.
 [tools]
 node = "22.16.0"
-biome = "2.6.10"
-lefthook = "2.2.2"
+biome = "latest"
+lefthook = "latest"
 
 [settings]
 # 준비 상태를 검사할 때 누락된 도구를 자동으로 설치하지 않습니다.
@@ -14,9 +14,9 @@ depends = ["sync"]
 run = "git config --local commit.template .gitmessage"
 
 [tasks.update]
-description = "선언 범위 내 도구와 npm 의존성 갱신"
+description = "개발 유틸리티와 선언 범위 내 npm 의존성 갱신"
 run = [
-  "mise upgrade --no-global --no-prune node biome lefthook",
+  "mise upgrade --no-global --no-prune biome lefthook",
   "mise exec -- npm update",
 ]
 
