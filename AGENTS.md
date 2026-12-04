@@ -2,7 +2,7 @@
 
 ## Project
 
-- [제품 목표](README.md#goal)와 [아키텍처](docs/architecture.md)를 기준으로 작업합니다. 게임별 서사·규칙을 코어에 하드코딩하지 않습니다.
+- [제품 목표](README.md#goal), [아키텍처](docs/architecture.md), [로드맵](docs/ROADMAP.md)을 기준으로 작업합니다. 게임별 서사·규칙을 코어에 하드코딩하지 않습니다.
 - 현재 TypeScript 프로토타입의 [실행 계약](README.md#execution-contract)을 보존합니다. 새 Rust 코어의 설계에는 아키텍처 결정을 적용합니다.
 
 ## Development
