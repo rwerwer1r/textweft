@@ -1,8 +1,7 @@
 # 개발 도구 버전과 작업의 정본.
 [tools]
 node = "22.16.0"
-biome = "2.5.14"
-rumdl = "0.3.2"
+biome = "2.6.10"
 lefthook = "2.2.2"
 
 [settings]
@@ -17,14 +16,14 @@ run = "git config --local commit.template .gitmessage"
 [tasks.update]
 description = "선언 범위 내 도구와 npm 의존성 갱신"
 run = [
-  "mise upgrade --no-global --no-prune node biome rumdl lefthook",
+  "mise upgrade --no-global --no-prune node biome lefthook",
   "mise exec -- npm update",
 ]
 
 [tasks.sync]
 description = "선언된 도구, 잠금 의존성 및 Git 훅 동기화"
 run = [
-  "mise install node biome rumdl lefthook",
+  "mise install node biome lefthook",
   "mise exec -- npm ci",
   "mise exec -- lefthook install",
 ]
@@ -35,7 +34,6 @@ run = [
   "mise ls --current",
   "mise where node",
   "mise where biome",
-  "mise where rumdl",
   "mise where lefthook",
   "npm ls --all",
   "lefthook validate",
@@ -44,16 +42,12 @@ run = [
 
 [tasks.format]
 description = "Markdown 및 코드 포맷"
-run = [
-  "rumdl fmt README.md AGENTS.md docs/ .github/pull_request_template.md .github/ISSUE_TEMPLATE/",
-  "biome format --write src/ tests/ examples/lighthouse/main.ts",
-]
+run = "biome format --write ."
 
 [tasks.test]
 description = "Markdown, 코드, 타입 및 동작 검증"
 run = [
-  "rumdl check README.md AGENTS.md docs/ .github/pull_request_template.md .github/ISSUE_TEMPLATE/",
-  "biome lint src/ tests/ examples/lighthouse/main.ts",
+  "biome lint .",
   "npm run typecheck",
   "npm test",
 ]

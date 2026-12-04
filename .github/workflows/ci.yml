@@ -39,3 +39,18 @@ jobs:
         run: mise run check
       - name: Test
         run: mise run test
+      # Temporary migration probes; remove before merge.
+      - name: Verify Markdown lint
+        run: mise exec -- biome lint README.md AGENTS.md docs/ .github/ISSUE_TEMPLATE/issue.md .github/pull_request_template.md
+      - name: Format in disposable checkout
+        run: mise run format
+      - name: Verify unrelated files unchanged
+        run: git diff --exit-code -- package-lock.json examples/lighthouse/game.yaml .github/workflows/ci.yml
+      - name: Inspect Markdown formatting
+        run: git diff -- README.md docs/development/README.md .github/pull_request_template.md
+      - name: Verify staged lint
+        run: |
+          git add README.md AGENTS.md docs/
+          mise exec -- lefthook run pre-commit
+      - name: Test after formatting
+        run: mise run test

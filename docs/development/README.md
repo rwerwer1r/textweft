@@ -34,6 +34,8 @@ Git과 mise를 설치한 후 저장소 루트에서 [mise.toml](../../mise.toml)
 
 `check`는 활성 도구 버전을 표시하고 선언된 프로젝트 도구의 설치 여부, npm 의존성 트리, Lefthook 설정·설치 상태를 확인합니다. 커밋 템플릿 등 개인 설정은 검사하지 않습니다. 자동 설치를 비활성화하므로 준비되지 않은 환경에서 검사만으로 도구를 설치하지 않습니다. 이 작업은 lint·타입 검사·제품 테스트를 실행하지 않습니다. npm 의존성 트리 확인은 잠금 파일의 완전한 재현 검증을 대신하지 않으며, 정확한 재설치는 sync를 사용합니다.
 
+Markdown과 JS·TS·JSON의 린트 및 포맷은 [biome.json](../../biome.json)에서 관리합니다. Git 무시 규칙과 생성된 npm 잠금 파일을 제외하며, Markdown frontmatter는 파싱하되 코드 예제 등 임베디드 블록은 그대로 유지합니다. Biome의 Markdown 린트는 상대 링크·앵커의 존재까지 검증하지 않으므로 링크 변경은 별도로 확인합니다.
+
 필요한 개별 명령은 `mise exec --`로 도구를 직접 실행합니다. 예를 들어 `mise exec -- npm run example`, `mise exec -- npm run typecheck`입니다.
 
 [Lefthook](../../lefthook.yml)은 설치된 클론에서 스테이징된 파일을 검사합니다. [CI](../../.github/workflows/ci.yml)는 같은 설정으로 Linux와 Windows에서 setup, check, test를 실행합니다. CI의 npm 설치는 라이프사이클 스크립트·감사·fund 출력을 비활성화합니다. 로컬의 update·format 실행 성공을 의미하지는 않습니다.
