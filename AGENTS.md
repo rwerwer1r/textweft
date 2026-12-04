@@ -10,7 +10,7 @@
 
 - 동작 변경은 수용 조건과 테스트를 먼저 정하고, 기존 테스트로 충분하지 않으면 구현 전에 추가합니다. 가능한 경우 수정 전 실패를 확인합니다.
 - 공개 계약 변경 시 관련 테스트·예제·문서를 갱신합니다.
-- 전체 검증은 `mise run check`이며 변경 범위에 맞게 검사합니다. TypeScript 변경은 `mise run test`와 `mise run typecheck`를 포함합니다. 변경을 검토하고 실패·미실행 검사를 명시합니다.
+- 개발 환경 준비 여부는 `mise run check`, 변경 검증은 `mise run test` 또는 관련 네이티브 도구 명령으로 확인합니다. TypeScript 변경은 타입·동작 검사를 포함합니다. 실패·미실행 검사를 명시합니다.
 - [언어 기준](docs/LANGUAGE.md)과 [커밋 형식](.gitmessage)을 따릅니다.
 
 ## Boundaries

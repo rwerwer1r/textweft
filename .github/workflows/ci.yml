@@ -14,18 +14,27 @@ concurrency:
 
 jobs:
   verify:
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    env:
+      NPM_CONFIG_IGNORE_SCRIPTS: "true"
+      NPM_CONFIG_AUDIT: "false"
+      NPM_CONFIG_FUND: "false"
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: jdx/mise-action@v5
         with:
-          node-version: '22.16.0'
-      - name: Install
-        run: npm ci --ignore-scripts --no-audit --no-fund
-      - name: Test and typecheck
-        run: |
-          npm test
-          npm run typecheck
+          install: false
+          cache: false
+      - name: Setup
+        run: mise run setup
+      - name: Check environment
+        run: mise run check
+      - name: Test
+        run: mise run test

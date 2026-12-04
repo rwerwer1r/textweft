@@ -13,14 +13,13 @@
 개발 도구의 버전·설치·검증은 [mise](https://mise.jdx.dev/)의 [mise.toml](mise.toml)에서 관리합니다. mise 설치 후:
 
 ```sh
-mise run bootstrap   # 최초 1회: 도구·의존성·Lefthook·로컬 Git 템플릿
+mise run setup
 mise run check
-mise run example
+mise run test
+mise exec -- npm run example
 ```
 
-**의존성 재현성:** `package-lock.json`을 Git에 고정하며 일반 부트스트랩은 잠금을 변경하지 않습니다. GitHub CI와 실제 로컬 초기화 결과는 구분합니다.
-
-mise CLI가 먼저 설치되어 있어야 합니다. [부트스트랩](mise-tasks/bootstrap)은 Node.js·Biome·rumdl·Lefthook과 잠금된 npm 의존성을 준비하고 `.gitmessage`를 **이 저장소에만** 등록합니다. 기존 클론은 `mise run update`로 잠금된 환경과 훅을 재동기화합니다. 잠금이나 도구 버전을 조용히 갱신하지 않습니다.
+**개발 환경:** Node.js와 npm 잠금 의존성은 고정하고, Biome·Lefthook은 최신 안정 버전을 사용합니다. 최초 또는 개편 후에는 `mise run setup`, 환경 동기화에는 `mise run sync`, 유틸리티와 npm 의존성 갱신에는 `mise run update`를 사용합니다. 자세한 명령은 [개발 가이드](docs/development/README.md)를 참고하세요.
 
 예제는 `examples/lighthouse/game.yaml`과 `examples/lighthouse/main.ts`에 있으며, 조건부 선택지와 무작위 경로가 포함된 짧은 항해를 정의합니다.
 
@@ -83,4 +82,4 @@ tests/runtime.test.ts      엔진 동작 테스트
 
 코딩 에이전트의 저장소 지침은 [AGENTS.md](AGENTS.md) 하나로 유지합니다. 제품 문서는 [docs](docs/README.md), 개발 환경과 검증 명령은 [개발 가이드](docs/development/README.md)를 참고하세요.
 
-전체 검증은 `mise run check`이며, [Lefthook](lefthook.yml)은 설치된 로컬 클론에서 스테이징된 Markdown·JS/TS/JSON을 검사합니다. GitHub CI는 npm 설치·테스트·타입 검사를 실행합니다.
+`mise run check`는 개발 환경 준비 상태를 확인하고 `mise run test`는 Markdown·코드·타입·동작을 검증합니다. [Lefthook](lefthook.yml)은 스테이징된 파일을 검사합니다. GitHub CI는 같은 mise 작업을 Linux와 Windows에서 실행합니다.
