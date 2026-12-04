@@ -2,8 +2,7 @@
 
 ## Project
 
-- 바이브코더용 웹 게임 제작 프레임워크입니다. 게임별 서사·규칙을 코어에 하드코딩하지 않습니다.
-- [제품 목표](docs/GOAL.md), [아키텍처](docs/architecture.md), [개발 우선순위](docs/development/README.md)를 기준으로 작업합니다.
+- [제품 목표](README.md#goal), [개발 우선순위](README.md#roadmap), [아키텍처](docs/architecture.md)를 기준으로 작업합니다. 게임별 서사·규칙을 코어에 하드코딩하지 않습니다.
 - 현재 TypeScript 프로토타입의 [실행 계약](README.md#execution-contract)을 보존합니다. 새 Rust 코어의 설계에는 아키텍처 결정을 적용합니다.
 
 ## Development
@@ -11,7 +10,7 @@
 - 동작 변경은 수용 조건과 테스트를 먼저 정하고, 기존 테스트로 충분하지 않으면 구현 전에 추가합니다. 가능한 경우 수정 전 실패를 확인합니다.
 - 공개 계약 변경 시 관련 테스트·예제·문서를 갱신합니다.
 - 개발 환경 준비 여부는 `mise run check`, 변경 검증은 `mise run test` 또는 관련 네이티브 도구 명령으로 확인합니다. TypeScript 변경은 타입·동작 검사를 포함합니다. 실패·미실행 검사를 명시합니다.
-- [언어 기준](docs/LANGUAGE.md)과 [커밋 형식](.gitmessage)을 따릅니다.
+- 신규 문서와 이슈·PR·리뷰·커밋 등 개발 협업은 한국어를 기본으로 합니다. 코드 식별자·도구 규격·원문·게임 콘텐츠는 해당 계약이나 요구에 따르고, 기존 영어 문서를 불필요하게 번역하지 않습니다. [커밋 형식](.gitmessage)을 따릅니다.
 
 ## Boundaries
 

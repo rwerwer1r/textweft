@@ -2,15 +2,25 @@
 
 > 말로 세계를 엮다.
 
-**Textweft**는 AI와 협업하는 창작자를 위한 게임 제작 프레임워크입니다. **앞으로의 개발 목표는 텍스트·정적 이미지 웹 게임**, **게임 실행 코어는 Rust**입니다. [프로젝트 목표](docs/GOAL.md)와 [아키텍처 결정](docs/architecture.md)을 참고하세요.
+Textweft는 AI와 협업하는 창작자를 위한 웹 게임 제작 프레임워크입니다. 주 사용자는 자연어로 의도를 설명하고 AI 코딩 도구로 게임을 만드는 바이브코더입니다.
 
-**현재 v0.1 프로토타입**은 선택 중심 텍스트 게임을 대상으로 하며, 선언형 **YAML/JSON 콘텐츠**와 게임별 규칙을 위한 선택적 **TypeScript 훅**을 사용합니다. 기존 런타임은 headless 방식으로 웹·CLI·사용자 정의 렌더러에서 활용할 수 있지만, 새 Rust 코어나 정적 이미지 웹 플레이어가 이미 구현되었다는 뜻은 아닙니다.
+## Goal
 
-현재 공개 npm 패키지나 안정된 API는 없습니다. **주 사용자는 AI 코딩 도구로 게임을 만드는 바이브코더**이며, 개발 대상은 개별 게임이 아니라 재사용 가능한 프레임워크입니다. 역할은 [용어집](docs/GLOSSARY.md), 창작 경험의 목표는 [프로젝트 목표](docs/GOAL.md)를 참조합니다.
+먼저 텍스트와 정적 이미지로 구성된 웹 게임에 집중합니다. 창작자는 엔진 내부의 복잡성보다 이야기·규칙·표현에 집중할 수 있어야 합니다. 자연어 의도에서 게임 정의·에셋 참조·게임별 확장·실행·오류 수정까지 이어지는 제작 경험을 지향합니다.
+
+게임 개발자는 공개 타입·문서·예제·진단을 통해 게임을 이해하고 수정할 수 있어야 합니다. 간단한 미연시는 검증 사례일 뿐, 프레임워크를 특정 장르에 한정하지 않습니다.
+
+새 실행 코어는 Rust로 구현하며 웹 표시 계층과 분리합니다. 확정 사항과 초기 설계 제안은 [아키텍처](docs/architecture.md)에 둡니다. 오디오·영상·ComfyUI 연동·2D 애니메이션(Spine 계열)·게임별 선택적 MOD는 후속 가능성으로 남기며 현재 구체화하지 않습니다.
+
+## Current prototype
+
+현재 v0.1은 선택 중심 텍스트 게임의 headless TypeScript 프로토타입입니다. 선언형 YAML/JSON 게임 정의를 검증하고 선택적 TypeScript 훅을 지원하며, 웹·CLI·사용자 정의 렌더러에서 활용할 수 있습니다. 정적 이미지 웹 플레이어와 새 Rust 코어는 아직 구현되지 않았습니다.
+
+비주얼 에디터, 자유 텍스트 입력 파서, 인벤토리·전투, 동적 장면 생성, 렌더링 프레임워크, 영속 저장 어댑터, 세이브 마이그레이션, 자동 이벤트·타임라인 엔진은 현재 구현 범위에 없습니다. 게임별 기능이나 후속 확장으로 검토할 수 있습니다. 공개 npm 패키지와 안정된 API도 아직 없습니다.
 
 ## Quick start
 
-개발 도구의 버전·설치·검증은 [mise](https://mise.jdx.dev/)의 [mise.toml](mise.toml)에서 관리합니다. mise 설치 후:
+Git과 [mise](https://mise.jdx.dev/) 설치 후 저장소 루트에서 실행합니다.
 
 ```sh
 mise run setup
@@ -19,9 +29,7 @@ mise run test
 mise exec -- npm run example
 ```
 
-**개발 환경:** Node.js와 npm 잠금 의존성은 고정하고, Biome·Lefthook은 최신 안정 버전을 사용합니다. 최초 또는 개편 후에는 `mise run setup`, 환경 동기화에는 `mise run sync`, 유틸리티와 npm 의존성 갱신에는 `mise run update`를 사용합니다. 자세한 명령은 [개발 가이드](docs/development/README.md)를 참고하세요.
-
-예제는 `examples/lighthouse/game.yaml`과 `examples/lighthouse/main.ts`에 있으며, 조건부 선택지와 무작위 경로가 포함된 짧은 항해를 정의합니다.
+[항해 예제](examples/lighthouse/game.yaml)는 조건부 선택지와 무작위 경로를 포함합니다. [실행 코드](examples/lighthouse/main.ts)와 [런타임 테스트](tests/runtime.test.ts)에서 실제 사용법과 동작을 확인할 수 있습니다.
 
 ## Authoring model
 
@@ -58,28 +66,31 @@ const resumed = createRuntime(game, { snapshot: save });
 
 재현성과 롤백 안전성을 보장하려면 훅은 **동기식**이어야 하고 외부 상태 변경에 의존하지 않아야 합니다. 시드 기반 무작위성에는 런타임이 제공하는 `random()`을 사용합니다. `conditions`는 순수해야 하며 난수를 소비하면 안 됩니다.
 
-## Layout
-
-```text
-src/core.ts                Headless 엔진, 스키마, 유효성 검사
-src/yaml.ts                YAML 로더 (`yaml` 사용)
-src/index.ts               공개 내보내기
-examples/lighthouse/      간단한 하이브리드 게임 예제
-tests/runtime.test.ts      엔진 동작 테스트
-```
-
-## Scope
-
-**현재 포함:** 정적 장면, 조건부 선택지, 선언형·사용자 정의 효과, 사용자 정의 경로, 결정적인 시드 난수, 스냅샷·복원, 게임 정의 검증, 실행 가능한 예제.
-
-**아직 포함하지 않음:** 비주얼 에디터, 자유 텍스트 입력 파서, 인벤토리·전투 시스템, 동적 장면 생성, 렌더링 프레임워크, 영속 저장 어댑터, 세이브 마이그레이션, 패키지 배포, 자동 이벤트·타임라인 엔진. 이는 코어의 필수 개념이 아니라 게임별 기능 또는 후속 확장 후보입니다.
-
-## Ownership and release
-
-저장소 소유자: **[rwerwer1r](https://github.com/rwerwer1r)**. 현재 비공개 프로토타입이며 공개 소스 라이선스를 선언하지 않았습니다. npm 배포도 설정되어 있지 않습니다.
-
 ## Development
 
-코딩 에이전트의 저장소 지침은 [AGENTS.md](AGENTS.md) 하나로 유지합니다. 제품 문서는 [docs](docs/README.md), 개발 환경과 검증 명령은 [개발 가이드](docs/development/README.md)를 참고하세요.
+개발 도구 버전과 명령은 [mise.toml](mise.toml)이 소유합니다. Node.js와 npm 잠금 의존성은 고정하고 Biome·Lefthook은 `latest`로 관리합니다. 유틸리티 버전은 설치 시점에 따라 달라질 수 있습니다.
 
-`mise run check`는 개발 환경 준비 상태를 확인하고 `mise run test`는 Markdown·코드·타입·동작을 검증합니다. [Lefthook](lefthook.yml)은 스테이징된 파일을 검사합니다. GitHub CI는 Linux에서 잠금 의존성을 설치하고 `mise run test`를 실행합니다.
+| Task | 책임 |
+| --- | --- |
+| `setup` | 최초 설정: sync 및 로컬 커밋 템플릿 등록 |
+| `update` | 유틸리티 최신화 및 선언 범위 내 npm 의존성 갱신 |
+| `sync` | 선언된 도구 설치, npm 잠금 재현, Git 훅 동기화 |
+| `check` | 도구·의존성·훅 준비 상태 검사 (자동 설치 없음) |
+| `format` | Markdown·코드 포맷 |
+| `test` | Markdown·코드 린트, 타입·동작 검사 |
+
+`mise run <task>`로 실행합니다. setup/sync는 npm 잠금을 변경하지 않으며, 기존 도구를 재사용할 수 있습니다. update는 Node 버전이나 전역 도구 설정을 바꾸지 않습니다. 개별 명령은 `mise exec -- <command>`로 실행합니다.
+
+[Biome](biome.json)은 Git에서 무시하는 파일과 npm 잠금 파일을 검사·포맷에서 제외하며 Markdown의 코드 예제를 그대로 유지합니다. 상대 링크와 앵커는 별도로 검토합니다. [Lefthook](lefthook.yml)은 스테이징된 파일을 검사합니다. [CI](.github/workflows/ci.yml)는 Linux에서 필요한 도구와 잠금 의존성을 설치하고 test만 실행합니다.
+
+## Roadmap
+
+1. P0 — 개발 환경 정비: 새 클론에서 setup, check, sync 및 필요한 검증으로 환경 재현을 확인합니다.
+2. P1 — MVP 설정: 최소 제작 시나리오, 범위·비목표, 공개 계약·실행 경로·수용 조건을 확정합니다.
+3. P2 — MVP 구현: 합의한 최소 수직 기능으로 자연어 의도 → 게임 정의 → 실행 → 수정 경로를 검증합니다.
+
+기존 v0.1 동작을 유지하며 P0의 미검증 사항을 건너뛰어 제품 범위를 확장하지 않습니다.
+
+## License
+
+공개 소스 라이선스는 아직 선언하지 않았습니다. npm 배포도 설정되어 있지 않습니다.
