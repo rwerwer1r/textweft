@@ -6,7 +6,7 @@
 
 **현재 v0.1 프로토타입**은 선택 중심 텍스트 게임을 대상으로 하며, 선언형 **YAML/JSON 콘텐츠**와 게임별 규칙을 위한 선택적 **TypeScript 훅**을 사용합니다. 기존 런타임은 headless 방식으로 웹·CLI·사용자 정의 렌더러에서 활용할 수 있지만, 새 Rust 코어나 정적 이미지 웹 플레이어가 이미 구현되었다는 뜻은 아닙니다.
 
-현재 공개 npm 패키지나 안정된 API는 없습니다. **주 사용자는 AI 코딩 도구로 게임을 만드는 바이브코더**이며, 개발 대상은 개별 게임이 아니라 재사용 가능한 프레임워크입니다. 역할은 [용어집](docs/GLOSSARY.md), 프레임워크 개발 방식은 [AI 주도 바이브코딩 워크플로](docs/development/workflows/vibe-coding.md)를 참조합니다.
+현재 공개 npm 패키지나 안정된 API는 없습니다. **주 사용자는 AI 코딩 도구로 게임을 만드는 바이브코더**이며, 개발 대상은 개별 게임이 아니라 재사용 가능한 프레임워크입니다. 역할은 [용어집](docs/GLOSSARY.md), 창작 경험의 목표는 [프로젝트 목표](docs/GOAL.md)를 참조합니다.
 
 ## Quick start
 
@@ -18,9 +18,9 @@ mise run check
 mise run example
 ```
 
-**의존성 재현성:** `package-lock.json`을 Git에 고정하며 일반 부트스트랩은 잠금을 변경하지 않습니다. Agent Skill은 [Textweft 전용 원본](docs/development/tooling/agent-assets.md)에서 생성하고 외부 Skill을 설치하지 않습니다. GitHub CI와 실제 로컬 초기화 결과는 구분합니다.
+**의존성 재현성:** `package-lock.json`을 Git에 고정하며 일반 부트스트랩은 잠금을 변경하지 않습니다. GitHub CI와 실제 로컬 초기화 결과는 구분합니다.
 
-mise CLI가 먼저 설치되어 있어야 합니다. [부트스트랩](mise-tasks/bootstrap)은 Node.js·Biome·rumdl·Rulesync·Lefthook, 잠금된 npm 의존성과 프로젝트 Skill 투영을 준비하고 `.gitmessage`를 **이 저장소에만** 등록합니다. 기존 클론은 `mise run update`로 잠금된 환경과 훅을 재동기화합니다. Claude Code·Gemini CLI용 진입점은 로컬에서만 생성하고 Git에는 저장하지 않습니다. 잠금이나 도구 버전을 조용히 갱신하지 않습니다.
+mise CLI가 먼저 설치되어 있어야 합니다. [부트스트랩](mise-tasks/bootstrap)은 Node.js·Biome·rumdl·Lefthook과 잠금된 npm 의존성을 준비하고 `.gitmessage`를 **이 저장소에만** 등록합니다. 기존 클론은 `mise run update`로 잠금된 환경과 훅을 재동기화합니다. 잠금이나 도구 버전을 조용히 갱신하지 않습니다.
 
 예제는 `examples/lighthouse/game.yaml`과 `examples/lighthouse/main.ts`에 있으며, 조건부 선택지와 무작위 경로가 포함된 짧은 항해를 정의합니다.
 
@@ -79,8 +79,8 @@ tests/runtime.test.ts      엔진 동작 테스트
 
 저장소 소유자: **[rwerwer1r](https://github.com/rwerwer1r)**. 현재 비공개 프로토타입이며 공개 소스 라이선스를 선언하지 않았습니다. npm 배포도 설정되어 있지 않습니다.
 
-## Development and agent harness
+## Development
 
-개발은 [AGENTS.md](AGENTS.md)를 기준으로 하며, 전체 문서 소유자는 [문서 지도](docs/README.md), 작업별 상세 문서는 [개발 문서 라우터](docs/development/README.md)에서 고릅니다. [ROUTE](.agents/route/ROUTE.md)는 관련 Rule·Skill만 선택합니다. 실행이 없는/제한된 챗봇만 [CHATBOT.md](CHATBOT.md)를 사용합니다.
+코딩 에이전트의 저장소 지침은 [AGENTS.md](AGENTS.md) 하나로 유지합니다. 제품 문서는 [docs](docs/README.md), 개발 환경과 검증 명령은 [개발 가이드](docs/development/README.md)를 참고하세요.
 
-문서 상대 링크·제목은 `mise run lint:md`(rumdl), JS·TS는 `mise run lint:code`(Biome), 프로젝트 고유 라우팅 계약은 `mise run routes:check`로 검사합니다. 커밋할 때 [Lefthook](lefthook.yml)은 스테이징된 Markdown·JS/TS/JSON과 관련 라우팅만 검사합니다. Git 훅은 부트스트랩 또는 `mise run hooks:install`을 실행한 로컬 클론에서만 활성화되며, 전체 검증은 `mise run check`입니다. 실행하지 않은 검사를 통과로 보고하지 않습니다.
+전체 검증은 `mise run check`이며, [Lefthook](lefthook.yml)은 설치된 로컬 클론에서 스테이징된 Markdown·JS/TS/JSON을 검사합니다. GitHub CI는 npm 설치·테스트·타입 검사를 실행합니다.

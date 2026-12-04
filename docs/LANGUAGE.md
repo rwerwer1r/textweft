@@ -13,7 +13,6 @@ description: Textweft 저장소의 문서, 에이전트 지침 및 개발 협업
 - Markdown의 H1–H3 제목. H4 이하의 제목과 본문은 한국어를 기본으로 합니다.
 - 코드 식별자, API·스키마 필드명, 파일명, 경로, 명령어, 프로토콜·직렬화 키 및 기계가 해석하는 문자열.
 - Conventional Commits의 `feat:`, `fix:`, `docs:` 같은 접두사와 기타 도구가 요구하는 형식.
-- 향후 등록되는 Rule·Skill 등 에이전트 자산의 **검색·라우팅용 frontmatter `description`**. 사람이 읽는 일반 문서의 `description`은 한국어를 사용합니다.
 
 ## Content and Exceptions
 

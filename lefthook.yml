@@ -10,10 +10,3 @@ pre-commit:
     - name: code
       glob: "**/*.{js,mjs,cjs,ts,tsx,json,jsonc}"
       run: mise exec -- biome lint {staged_files}
-    - name: routing
-      glob:
-        - ".agents/route/*.jsonl"
-        - ".rulesync/rules/**/*.md"
-        - ".rulesync/skills/**/*.md"
-        - "scripts/agent-route-index.mjs"
-      run: mise run routes:check

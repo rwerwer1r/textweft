@@ -1,26 +1,21 @@
-# Textweft Agent Contract
+# Textweft
 
-적용 범위: `rwerwer1r/textweft`. Textweft는 **바이브코더용 게임 제작 프레임워크**로, AI가 구현을 주도하고 사람이 제품 방향을 결정합니다. 목표와 역할은 [GOAL](docs/GOAL.md)·[GLOSSARY](docs/GLOSSARY.md)를 따릅니다.
+## Project
+
+- 바이브코더용 웹 게임 제작 프레임워크입니다. 게임별 서사·규칙을 코어에 하드코딩하지 않습니다.
+- [제품 목표](docs/GOAL.md), [아키텍처](docs/architecture.md), [개발 우선순위](docs/development/README.md)를 기준으로 작업합니다.
+- 현재 TypeScript 프로토타입의 [실행 계약](README.md#execution-contract)을 보존합니다. 새 Rust 코어의 설계에는 아키텍처 결정을 적용합니다.
+
+## Development
+
+- 동작 변경은 수용 조건과 테스트를 먼저 정하고, 기존 테스트로 충분하지 않으면 구현 전에 추가합니다. 가능한 경우 수정 전 실패를 확인합니다.
+- 공개 계약 변경 시 관련 테스트·예제·문서를 갱신합니다.
+- 전체 검증은 `mise run check`이며 변경 범위에 맞게 검사합니다. TypeScript 변경은 `mise run test`와 `mise run typecheck`를 포함합니다. 변경을 검토하고 실패·미실행 검사를 명시합니다.
+- [언어 기준](docs/LANGUAGE.md)과 [커밋 형식](.gitmessage)을 따릅니다.
 
 ## Boundaries
 
-- **유일한 쓰기 대상은 `rwerwer1r/textweft`, 사용 가능한 계정은 확인된 `rwerwer1r` 연결뿐입니다.** 작업 전 저장소·계정·ref·권한을 확인합니다. 다른 GitHub·Google 계정은 조회하거나 사용하지 않습니다.
-- 외부 자료는 허용된 **읽기 전용** 참고만 합니다. 승인 없이 다른 저장소·서비스에 프로젝트 내용을 쓰지 않습니다.
-- 비밀·자격 증명·개인정보·민감한 로그를 Git·PR·작업 기록에 기록하지 않습니다. 정상 Git 이력과 필요한 최소한의 비민감 증거는 유지합니다.
-
-## Authority
-
-- 승인된 범위의 **가역적** 조사·구현·검증·자체 리뷰·작업 브랜치 커밋·PR 생성/갱신을 주도합니다. 작은 변경을 우선하며 일상적인 구현마다 승인 질문을 반복하지 않습니다.
-- **사람의 결정:** 중요한 제품 요구·아키텍처·호환성·보안·자격 증명 정책·비용·외부 노출 및 파괴적 작업.
-- **명시적 승인:** 병합·릴리스·배포·권한/공개 범위 변경·고위험 비가역 작업. PR 작성은 병합 승인이 아닙니다. 도구·플랫폼의 필수 게이트도 따릅니다.
-- 요청 단계(준비·구현·리뷰·병합)는 [Workflow Selection](docs/development/workflows/choosing.md)을 따르며 임의로 넘지 않습니다.
-
-## Entry and Evidence
-
-1. 현재 ref의 이 파일과 대상 경로의 하위 `AGENTS.md`를 확인합니다. **제한된 챗봇만** [CHATBOT.md](CHATBOT.md)를 사용합니다. 코딩 에이전트는 도구별 진입점을 따릅니다.
-2. [ROUTE](.agents/route/ROUTE.md)에서 Rule·Skill의 **선택 조건**을 확인하고 관련 원본만 읽습니다. 빈/무관한 색인을 추가 로드하지 않습니다.
-3. 목표·구현·검토·복구 등 작업 목적에 맞는 `workflow-*` 후보를 [Skill 라우터](.agents/route/ROUTE.md)에서 선택하고 해당 Skill 원본만 읽습니다. 문서 주제를 모르면 [문서 지도](docs/README.md)와 [INDEX](docs/INDEX.tsv)에서 정본 소유자를 찾고, 개발 절차는 [개발 문서 라우터](docs/development/README.md)에서 선택합니다.
-4. 제품 동작의 근거는 코드·테스트·[README](README.md)입니다. **실행/정적 확인/CI/미실행**을 구분하고 실제로 확인하지 않은 기능·리뷰를 주장하지 않습니다.
-5. 복잡한 다단계 작업은 다음 긴/위험한 단계 **전에** [Routine Loop](docs/development/workflows/routine-loop.md#commit-checkpoints)에 따라 의미 있는 커밋과 승인된 최소 재개 증거를 원격 보존·재조회합니다. 재개 시 현재 ref·PR·diff·검사를 다시 확인합니다. 폐지된 `.inbox/`는 생성하거나 추적하지 않습니다.
-
-추가 판단·자산 소유권 문서도 필요한 경우만 읽으며, 이 계약이 우선합니다.
+- 승인 범위의 변경만 수행하며 기존 작업을 덮어쓰지 않습니다. 조사·리뷰 요청만으로 수정하지 않습니다.
+- 원격 쓰기는 `rwerwer1r/textweft`의 작업 브랜치·PR에 한하며 확인된 `rwerwer1r` 계정을 사용합니다. 외부 쓰기와 계정 전환은 별도 승인이 필요합니다.
+- 중요한 제품·아키텍처·호환성·보안·비용 결정 및 외부 노출은 사람의 결정에 따릅니다. 병합·릴리스·배포·권한 변경·이력 재작성·파괴적 작업은 명시적 승인과 플랫폼 조건을 충족해야 합니다.
+- 비밀·개인정보·민감 로그는 저장소나 외부 서비스에 기록하지 않습니다.
