@@ -9,7 +9,7 @@ Rulesync는 Textweft가 **직접 작성한** Rule·Skill·Subagent를 AI 도구�
 
 | 경로 | 책임 |
 | --- | --- |
-| [AGENTS.md](../../../AGENTS.md) · [CHATBOT.md](../../../CHATBOT.md) | Git 추적 공통 진입점; 자동 덮어쓰기 금지 |
+| [AGENTS.md](../../../AGENTS.md) | Git 추적 코딩 에이전트 진입점; 자동 덮어쓰기 금지 |
 | `CLAUDE.md` · `GEMINI.md` | 로컬 진입점; `mise run update`가 파일이 없을 때만 생성 |
 | [`.rulesync/rules/`](../../../.rulesync/rules/typescript.md) · [`.rulesync/skills/`](../../../.rulesync/skills/README.md) · `.rulesync/commands/` | Textweft 직접 작성 Rule·Skill·Command 정본 |
 | [`.rulesync/subagents/`](../../../.rulesync/subagents/textweft-autopilot.md) | 사용자 선택형 Autopilot, 위임형 Worker·Review Agent 정본 |
@@ -23,7 +23,7 @@ Rulesync는 Textweft가 **직접 작성한** Rule·Skill·Subagent를 AI 도구�
 
 지원 대상은 [rulesync.jsonc](../../../rulesync.jsonc)가 소유합니다. Copilot·Claude Code·Antigravity IDE/CLI에는 프로젝트 Command가 활성화되어 있으며 Codex CLI는 프로젝트 Skill·Subagent만 사용합니다. Copilot CLI·Android Studio는 Command를 지원하지 않습니다. Claude Code는 루트 Rule을 제외합니다. Antigravity 및 Gemini in Android Studio를 지원합니다. 실제 사용 가능 여부는 런타임별 확인이 필요합니다.
 
-현재 정의된 Command는 없습니다. 향후 원본은 `.rulesync/commands/*.md`, 투영은 Copilot `.github/prompts/`, Claude Code `.claude/commands/`, Antigravity `.agents/skills/`입니다. Claude Code·Gemini CLI의 로컬 루트 진입점은 `mise run update`가 없을 때만 만들고 기존 파일은 보존합니다. 제한된 챗봇은 [CHATBOT](../../../CHATBOT.md)을 따릅니다.
+현재 정의된 Command는 없습니다. 향후 원본은 `.rulesync/commands/*.md`, 투영은 Copilot `.github/prompts/`, Claude Code `.claude/commands/`, Antigravity `.agents/skills/`입니다. Claude Code·Gemini CLI의 로컬 루트 진입점은 `mise run update`가 없을 때만 만들고 기존 파일은 보존합니다.
 
 ## Lifecycle
 

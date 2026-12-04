@@ -9,7 +9,7 @@ import { parseDocument } from 'yaml';
 import { buildIndexes } from '../scripts/agent-route-index.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
-const skills = ['agent-asset-design', 'chatbot-continuity', 'review-changes',
+const skills = ['agent-asset-design', 'review-changes',
   'stdd-management', 'test-design', 'workflow-iteration'];
 const agents = ['textweft-autopilot', 'textweft-work-unit-worker',
   'textweft-review', 'textweft-review-verifier', 'textweft-review-challenger'];

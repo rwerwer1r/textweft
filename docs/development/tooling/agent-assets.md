@@ -14,7 +14,6 @@ Textweft의 Agent Skill은 **이 저장소가 직접 작성하고 유지**합니
 | [test-design](../../../.rulesync/skills/test-design/SKILL.md) | Spec 기반 관찰 가능한 테스트와 oracle 설계 |
 | [workflow-iteration](../../../.rulesync/skills/workflow-iteration/SKILL.md) | 복잡한 작업의 제한된 RPI·재귀·반복·재진입 제어 |
 | [stdd-management](../../../.rulesync/skills/stdd-management/SKILL.md) | STDD Change·Spec delta·상태·위임 관리 |
-| [chatbot-continuity](../../../.rulesync/skills/chatbot-continuity/SKILL.md) | 실제 트리거 수단이 있는 다회 실행·세션 재개 작업 |
 
 위 전문 Skill은 [workflow-*](../../../.rulesync/skills/README.md) 절차와 조합할 수 있습니다. `workflow-iteration`이 RPI 전이와 반복 종료를, `workflow-delivery`가 각 Work의 Spec → 테스트 설계 → 테스트 구현 → 구현을, `workflow-parallel-development`가 실제 격리된 병렬 Work를 소유합니다. **작업별 description을 보고 필요한 원본만 선택**하며, 기존 권한을 확대하지 않습니다.
 

@@ -32,7 +32,7 @@ Worker 정의는 Claude Code·Copilot·Copilot CLI·Antigravity 대상에만 생
 
 ## Runtime and Ownership
 
-모든 Agent 정의는 `.rulesync/subagents/`에서 Textweft가 직접 유지합니다. [Rulesync](../tooling/rulesync.md)가 지원 대상의 네이티브 에이전트 파일을 로컬 생성합니다. 메타데이터의 직접 선택·호출 제한은 런타임마다 다르며, 특히 Claude Code에서 비위임 제한을 네이티브로 강제한다고 가정하지 않습니다. `textweft-autopilot`이 지원되지 않는 타깃에서 하위 Agent로 우회하지 않습니다. 제한된 챗봇은 [CHATBOT.md](../../../CHATBOT.md)를 사용합니다.
+모든 Agent 정의는 `.rulesync/subagents/`에서 Textweft가 직접 유지합니다. [Rulesync](../tooling/rulesync.md)가 지원 대상의 네이티브 에이전트 파일을 로컬 생성합니다. 메타데이터의 직접 선택·호출 제한은 런타임마다 다르며, 특히 Claude Code에서 비위임 제한을 네이티브로 강제한다고 가정하지 않습니다. `textweft-autopilot`이 지원되지 않는 타깃에서 하위 Agent로 우회하지 않습니다.
 
 ## Acceptance Checks
 

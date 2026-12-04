@@ -8,7 +8,7 @@ description: "일반 docs Markdown의 description 메타데이터와 예외 범�
 ## Contract
 
 - 모든 `docs/**/*.md` 파일은 첫 줄에 YAML frontmatter를 두고, 비어 있지 않은 문자열 `description`을 선언합니다. 디렉터리 `README.md`도 포함합니다.
-- 저장소 루트 [README](../../README.md), `AGENTS.md`, `CHATBOT.md`, Rulesync 자산, GitHub Issue/PR 템플릿은 각자의 계약을 따릅니다.
+- 저장소 루트 [README](../../README.md), `AGENTS.md`, Rulesync 자산, GitHub Issue/PR 템플릿은 각자의 계약을 따릅니다.
 - 문서의 H1 제목을 반복하지 말고 **언제 이 문서를 선택해야 하는지** 한 문장으로 설명합니다.
 - 추가 필드는 명확한 소비자와 소유자가 있을 때만 사용합니다.
 

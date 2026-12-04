@@ -1,6 +1,6 @@
 # Textweft Agent Contract
 
-적용 범위: `rwerwer1r/textweft`. Textweft는 **바이브코더용 게임 제작 프레임워크**로, AI가 구현을 주도하고 사람이 제품 방향을 결정합니다. 목표와 역할은 [GOAL](docs/GOAL.md)·[GLOSSARY](docs/GLOSSARY.md)를 따릅니다.
+적용 범위: `rwerwer1r/textweft`에서 작업하는 로컬·클라우드 코딩 에이전트. Textweft는 **바이브코더용 게임 제작 프레임워크**로, AI가 구현을 주도하고 사람이 제품 방향을 결정합니다. 목표와 역할은 [GOAL](docs/GOAL.md)·[GLOSSARY](docs/GLOSSARY.md)를 따릅니다.
 
 ## Boundaries
 
@@ -17,7 +17,7 @@
 
 ## Entry and Evidence
 
-1. 현재 ref의 이 파일과 대상 경로의 하위 `AGENTS.md`를 확인합니다. **제한된 챗봇만** [CHATBOT.md](CHATBOT.md)를 사용합니다. 코딩 에이전트는 도구별 진입점을 따릅니다.
+1. 현재 ref의 이 파일과 대상 경로의 하위 `AGENTS.md`를 확인합니다. 실제 코딩 에이전트의 네이티브 진입점과 지원 도구를 확인합니다.
 2. [ROUTE](.agents/route/ROUTE.md)에서 Rule·Skill의 **선택 조건**을 확인하고 관련 원본만 읽습니다. 빈/무관한 색인을 추가 로드하지 않습니다.
 3. 목표·구현·검토·복구 등 작업 목적에 맞는 `workflow-*` 후보를 [Skill 라우터](.agents/route/ROUTE.md)에서 선택하고 해당 Skill 원본만 읽습니다. 문서 주제를 모르면 [문서 지도](docs/README.md)와 [INDEX](docs/INDEX.tsv)에서 정본 소유자를 찾고, 개발 절차는 [개발 문서 라우터](docs/development/README.md)에서 선택합니다.
 4. 제품 동작의 근거는 코드·테스트·[README](README.md)입니다. **실행/정적 확인/CI/미실행**을 구분하고 실제로 확인하지 않은 기능·리뷰를 주장하지 않습니다.
