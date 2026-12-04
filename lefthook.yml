@@ -1,4 +1,4 @@
-# Git 훅은 변경 파일만 빠르게 검사합니다. 전체 검증은 mise run check.
+# Git 훅은 변경 파일만 빠르게 검사합니다. 전체 변경 검증은 mise run test.
 glob_matcher: doublestar
 
 pre-commit:

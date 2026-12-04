@@ -1,22 +1,66 @@
-# 도구 버전과 작업 실행의 단일 진입점. mise install -> mise run <task>.
+# 개발 도구 버전과 작업의 정본.
 [tools]
 node = "22.16.0"
 biome = "2.5.14"
 rumdl = "0.3.2"
 lefthook = "2.2.2"
 
-[tasks]
-deps = "npm ci"
-test = "npm test"
-typecheck = "npm run typecheck"
-example = "npm run example"
-"lint:md" = "rumdl check README.md AGENTS.md docs/ .github/pull_request_template.md .github/ISSUE_TEMPLATE/"
-"lint:code" = "biome lint src/ tests/ examples/lighthouse/main.ts"
-"format:md" = "rumdl fmt README.md AGENTS.md docs/ .github/pull_request_template.md .github/ISSUE_TEMPLATE/"
-"format:code" = "biome format --write src/ tests/ examples/lighthouse/main.ts"
-"hooks:install" = "lefthook install"
-"hooks:validate" = "lefthook validate"
+[settings]
+# 준비 상태를 검사할 때 누락된 도구를 자동으로 설치하지 않습니다.
+auto_install = false
+
+[tasks.setup]
+description = "개발 환경 최초 설정"
+depends = ["sync"]
+run = "git config --local commit.template .gitmessage"
+
+[tasks.update]
+description = "프로젝트 도구 버전과 npm 의존성 갱신"
+run = [
+  "mise upgrade --bump --no-global --no-prune node biome rumdl lefthook",
+  "mise exec -- npm update",
+  "mise exec -- lefthook install",
+]
+
+[tasks.sync]
+description = "선언된 도구, 잠금 의존성 및 Git 훅 동기화"
+run = [
+  "mise install node biome rumdl lefthook",
+  "mise exec -- npm ci",
+  "mise exec -- lefthook install",
+]
 
 [tasks.check]
-depends = ["lint:md", "lint:code", "hooks:validate", "test", "typecheck"]
-description = "변경 전 검증: Markdown, 코드, 훅 설정, 테스트와 타입"
+description = "개발 환경 준비 상태 확인"
+run = [
+  "mise ls --current",
+  "mise where node",
+  "mise where biome",
+  "mise where rumdl",
+  "mise where lefthook",
+  "node --version",
+  "npm --version",
+  "biome --version",
+  "rumdl --version",
+  "lefthook version",
+  "npm ls --all",
+  "lefthook validate",
+  "lefthook check-install",
+  "git config --local --fixed-value --get commit.template .gitmessage",
+]
+
+[tasks.format]
+description = "Markdown 및 코드 포맷"
+run = [
+  "rumdl fmt README.md AGENTS.md docs/ .github/pull_request_template.md .github/ISSUE_TEMPLATE/",
+  "biome format --write src/ tests/ examples/lighthouse/main.ts",
+]
+
+[tasks.test]
+description = "Markdown, 코드, 타입 및 동작 검증"
+run = [
+  "rumdl check README.md AGENTS.md docs/ .github/pull_request_template.md .github/ISSUE_TEMPLATE/",
+  "biome lint src/ tests/ examples/lighthouse/main.ts",
+  "npm run typecheck",
+  "npm test",
+]
