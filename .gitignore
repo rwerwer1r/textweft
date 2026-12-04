@@ -2,39 +2,28 @@ node_modules/
 dist/
 coverage/
 *.tsbuildinfo
-
-# Rulesync 로컬 의존성·개인 설정 (Git 비추적)
-/.rulesync/rules/.curated/
-/.rulesync/skills/.curated/
-/.rulesync/subagents/.curated/
 /.cache/
-/rulesync.local.jsonc
+/.rumdl_cache/
+/lefthook-local.yml
+
+# 개인 도구 설정 및 이전 로컬 생성물은 저장소에 추적하지 않음.
 /AGENTS.local.md
-# 선택된 도구 전용 로컬 생성물 (rulesync.jsonc; 정본은 AGENTS.md/Rulesync)
 /CLAUDE.md
 /GEMINI.md
+/CHATBOT.md
+/.agents/
+/.agent/
 /.claude/
 /.gemini/
 /.codex/
-/.agent/
+/.rulesync/
+/rulesync.local.jsonc
 /.github/copilot-instructions.md
 /.github/instructions/
 /.github/agents/
 /.github/skills/
 /.github/prompts/
-# Antigravity가 로드하는 .agents/rules/·skills/는 Git 로컬 exclude로 관리
-# command 디렉터리 골격만 Git에 유지 (생성 파일은 비추적)
-/.agents/commands/*
-!/.agents/commands/.gitkeep
-
-# 폐지된 로컬 작업 기록 디렉토리
 /.inbox/
-
-# rumdl 검사 캐시
-/.rumdl_cache/
-
-# Lefthook 개인용 훅 재정의
-/lefthook-local.yml
 
 # 개발자 로컬 환경·민감 설정
 .env

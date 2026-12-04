@@ -4,28 +4,19 @@ node = "22.16.0"
 biome = "2.5.14"
 rumdl = "0.3.2"
 lefthook = "2.2.2"
-"github:dyoshikawa/rulesync" = { version = "40.2.0", matching = "rulesync-", bin = "rulesync" }
 
 [tasks]
 deps = "npm ci"
 test = "npm test"
 typecheck = "npm run typecheck"
 example = "npm run example"
-"lint:md" = "rumdl check README.md AGENTS.md docs/ stdd/ .agents/route/ .rulesync/rules/ .rulesync/skills/ .rulesync/subagents/ .github/pull_request_template.md .github/ISSUE_TEMPLATE/ .github/templates/"
-"lint:code" = "biome lint src/ scripts/ tests/ examples/lighthouse/main.ts"
-"format:md" = "rumdl fmt README.md AGENTS.md docs/ stdd/ .agents/route/ .rulesync/rules/ .rulesync/skills/ .rulesync/subagents/ .github/pull_request_template.md .github/ISSUE_TEMPLATE/ .github/templates/"
-"format:code" = "biome format --write src/ scripts/ tests/ examples/lighthouse/main.ts"
-"routes:generate" = "node scripts/agent-route-index.mjs generate"
-"routes:check" = "node scripts/agent-route-index.mjs check"
-"routes:test" = "node --test tests/agent-route-index.test.mjs"
-"docs:index" = "node scripts/generate-docs-index.mjs"
-"docs:index:check" = "node scripts/generate-docs-index.mjs --check"
+"lint:md" = "rumdl check README.md AGENTS.md docs/ .github/pull_request_template.md .github/ISSUE_TEMPLATE/"
+"lint:code" = "biome lint src/ tests/ examples/lighthouse/main.ts"
+"format:md" = "rumdl fmt README.md AGENTS.md docs/ .github/pull_request_template.md .github/ISSUE_TEMPLATE/"
+"format:code" = "biome format --write src/ tests/ examples/lighthouse/main.ts"
 "hooks:install" = "lefthook install"
 "hooks:validate" = "lefthook validate"
-"rulesync:generate" = ["bash scripts/check-agent-cache.sh", "rulesync generate", "node scripts/agent-route-index.mjs generate"]
-"rulesync:check" = ["bash scripts/check-agent-cache.sh", "rulesync doctor --strict"]
-"rulesync:preview" = ["bash scripts/check-agent-cache.sh", "rulesync doctor --strict", "rulesync generate --dry-run"]
 
 [tasks.check]
-depends = ["lint:md", "lint:code", "hooks:validate", "routes:check", "routes:test", "docs:index:check", "rulesync:check", "test", "typecheck"]
-description = "변경 전 검증: rumdl, Biome, 라우팅·문서 인덱스 계약, 런타임 테스트와 타입"
+depends = ["lint:md", "lint:code", "hooks:validate", "test", "typecheck"]
+description = "변경 전 검증: Markdown, 코드, 훅 설정, 테스트와 타입"
