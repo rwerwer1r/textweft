@@ -18,7 +18,7 @@ Textweft는 AI와 협업하는 창작자를 위한 웹 게임 제작 프레임�
 
 비주얼 에디터, 자유 텍스트 입력 파서, 인벤토리·전투, 동적 장면 생성, 렌더링 프레임워크, 영속 저장 어댑터, 세이브 마이그레이션, 자동 이벤트·타임라인 엔진은 현재 구현 범위에 없습니다. 게임별 기능이나 후속 확장으로 검토할 수 있습니다. 공개 npm 패키지와 안정된 API도 아직 없습니다.
 
-## Quick start
+### Quick start
 
 [개발 환경](docs/DEVELOPMENT.md)을 준비한 뒤 저장소 루트에서 예제를 실행합니다.
 
@@ -26,9 +26,9 @@ Textweft는 AI와 협업하는 창작자를 위한 웹 게임 제작 프레임�
 mise exec -- npm run example
 ```
 
-[항해 예제](examples/lighthouse/game.yaml)는 조건부 선택지와 무작위 경로를 포함합니다. [실행 코드](examples/lighthouse/main.ts)와 [런타임 테스트](tests/runtime.test.ts)에서 실제 사용법과 동작을 확인할 수 있습니다.
+[항해 예제](examples/lighthouse/game.yaml)는 조건부 선택지와 무작위 경로를 포함합니다. [실행 코드](examples/lighthouse/main.ts), [공개 API](src/index.ts), [런타임 테스트](tests/runtime.test.ts)에서 실제 사용법과 동작을 확인할 수 있습니다.
 
-## Authoring model
+### Authoring model
 
 - **Scene:** 텍스트와 선택지를 담습니다. 종료 장면은 `end: true`로 표시합니다.
 - **Choice:** 고유 `id`, 표시용 `label`, 선택적 `when`·`effects`, 목적지 `to`로 구성합니다.
@@ -53,7 +53,7 @@ const save = runtime.snapshot();
 const resumed = createRuntime(game, { snapshot: save });
 ```
 
-## Execution contract
+### Execution contract
 
 1. `start()`는 초기 장면에 한 번만 진입합니다. 반복 호출해도 `onEnter`를 다시 실행하지 않습니다.
 2. `view()`는 게임을 진행시키지 않고 렌더러 중립의 `{ sceneId, text, choices, ended }`를 반환합니다.
