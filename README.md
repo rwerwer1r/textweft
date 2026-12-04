@@ -19,7 +19,7 @@ mise run test
 mise exec -- npm run example
 ```
 
-**의존성 재현성:** `mise run setup`은 고정된 도구·npm 잠금 의존성·Git 훅을 준비하고 `.gitmessage`를 이 저장소에만 등록합니다. 기존 클론도 개편 후 한 번 `setup`을 실행합니다. 이후 `mise run sync`로 선언된 환경을 재현하고, 도구 버전이나 npm 잠금을 갱신할 때만 `mise run update`를 사용합니다. 자세한 명령은 [개발 가이드](docs/development/README.md)를 참고하세요.
+**의존성 재현성:** `mise run setup`은 고정된 도구·npm 잠금 의존성·Git 훅을 준비하고 `.gitmessage`를 이 저장소에만 등록합니다. 기존 클론도 개편 후 한 번 `setup`을 실행합니다. 이후 `mise run sync`로 선언된 환경을 재현하고, `mise run update`는 선언된 범위 안에서 갱신합니다. 고정된 도구 버전 변경은 직접 지정합니다. 자세한 명령은 [개발 가이드](docs/development/README.md)를 참고하세요.
 
 예제는 `examples/lighthouse/game.yaml`과 `examples/lighthouse/main.ts`에 있으며, 조건부 선택지와 무작위 경로가 포함된 짧은 항해를 정의합니다.
 
