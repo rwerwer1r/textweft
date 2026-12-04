@@ -40,4 +40,4 @@ Markdown과 JS·TS·JSON의 린트 및 포맷은 [biome.json](../../biome.json)�
 
 필요한 개별 명령은 `mise exec --`로 도구를 직접 실행합니다. 예를 들어 `mise exec -- npm run example`, `mise exec -- npm run typecheck`입니다.
 
-[Lefthook](../../lefthook.yml)은 설치된 클론에서 스테이징된 파일을 검사합니다. [CI](../../.github/workflows/ci.yml)는 mise-action의 기본 최신 안정 버전 선택을 사용하고, 같은 설정으로 Linux와 Windows에서 setup, check, test를 실행합니다. CI의 npm 설치는 라이프사이클 스크립트·감사·fund 출력을 비활성화합니다. 로컬의 update·format 실행 성공을 의미하지는 않습니다.
+[Lefthook](../../lefthook.yml)은 설치된 클론에서 스테이징된 파일을 검사합니다. [CI](../../.github/workflows/ci.yml)는 Linux 단일 Runner에서 mise-action으로 필요한 도구를 설치하고 `npm ci`, `mise run test`를 실행합니다. 로컬 전용 Lefthook 설치·커밋 템플릿 설정·환경 준비 검사는 생략합니다. CI의 npm 설치는 라이프사이클 스크립트·감사·fund 출력을 비활성화합니다. 다른 플랫폼과 로컬 환경의 검증은 별도로 수행합니다.

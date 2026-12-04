@@ -82,4 +82,4 @@ tests/runtime.test.ts      엔진 동작 테스트
 
 코딩 에이전트의 저장소 지침은 [AGENTS.md](AGENTS.md) 하나로 유지합니다. 제품 문서는 [docs](docs/README.md), 개발 환경과 검증 명령은 [개발 가이드](docs/development/README.md)를 참고하세요.
 
-`mise run check`는 개발 환경 준비 상태를 확인하고 `mise run test`는 Markdown·코드·타입·동작을 검증합니다. [Lefthook](lefthook.yml)은 스테이징된 파일을 검사합니다. GitHub CI는 같은 mise 작업을 Linux와 Windows에서 실행합니다.
+`mise run check`는 개발 환경 준비 상태를 확인하고 `mise run test`는 Markdown·코드·타입·동작을 검증합니다. [Lefthook](lefthook.yml)은 스테이징된 파일을 검사합니다. GitHub CI는 Linux에서 잠금 의존성을 설치하고 `mise run test`를 실행합니다.
